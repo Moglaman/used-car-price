@@ -22,6 +22,13 @@ def test_bad_request(bad):
     assert asyncio.run(request("/estimate", CAR | bad)).status_code == 422
 
 
+def test_monitoring_records_rejected_request():
+    asyncio.run(request("/estimate", {"year": 1800}))
+    log = asyncio.run(request("/monitor"))
+    assert log.status_code == 200 and log.json()["status"]["422"] > 0
+    assert log.json()["p95_ms"] >= 0
+
+
 def test_not_enough_examples():
     from app import estimate_result
     for examples in ([], [{"id": 10}], [{"id": 7}, {"id": 8}]):
@@ -62,7 +69,10 @@ async def check_app():
             manufacturer="Ford", model="F-150", year=2019, odometer=75000,
             fuel="gas", condition="good", cylinders="6 cylinders", type="pickup",
             drive="4wd", title_status="clean", state="TX", transmission="automatic"))
-        assert full.status_code == 200 and full.json()["price_usd"] > 0
+        assert full.status_code == 200 and full.json()["price_usd"] == 24589
+        assert (await request("/features/7976959764")).json()["age"] == 7
+        assert (await request("/features/0")).status_code == 404
+        assert (await request("/monitor")).json()["refused"] >= 2
         assert all(r["manufacturer"] == "ford" and "state" in r for r in full.json()["similar"])
 
 

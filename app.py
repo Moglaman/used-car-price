@@ -1,3 +1,10 @@
+from collections import Counter, deque
+from math import ceil
+from threading import Lock
+from time import perf_counter
+from redis.exceptions import RedisError
+from store import lookup
+
 import hashlib
 import json
 from contextlib import asynccontextmanager
@@ -106,4 +113,48 @@ def estimate(car: Car):
         if not conn.execute("SELECT 1 FROM cars WHERE manufacturer=%s AND model=%s LIMIT 1", pair).fetchone():
             raise HTTPException(422, "Неизвестная пара марки и модели. Проверьте /catalog")
         examples = similar(conn, *pair, car.year, car.odometer)
-    return estimate_result(query, examples, app.state.estimator, app.state.metrics)
+    result = estimate_result(query, examples, app.state.estimator, app.state.metrics)
+    if result["price_usd"] is None:
+        with lock:
+            counts["refused"] += 1
+    return result
+
+
+lock = Lock()
+counts = Counter()
+latencies = deque(maxlen=1000)
+
+
+@app.middleware("http")
+async def observe(request, call_next):
+    if request.url.path != "/estimate":
+        return await call_next(request)
+    start, status = perf_counter(), 500
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        return response
+    finally:
+        with lock:
+            counts[str(status)] += 1
+            latencies.append((perf_counter()-start)*1000)
+
+
+@app.get("/monitor")
+def monitor():
+    with lock:
+        durations = sorted(latencies)
+        return {"status": {k: v for k,v in counts.items() if k.isdigit()},
+                "refused": counts["refused"], "window": len(durations),
+                "p95_ms": round(durations[ceil(.95*len(durations))-1], 2) if durations else None}
+
+
+@app.get("/features/{vehicle_id}")
+def online(vehicle_id: int):
+    try:
+        row = lookup(vehicle_id)
+    except RedisError as err:
+        raise HTTPException(503, "Redis недоступен") from err
+    if row is None:
+        raise HTTPException(404, "Нет признаков для такого объявления")
+    return row
