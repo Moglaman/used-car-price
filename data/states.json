@@ -1,0 +1,209 @@
+{
+  "source": "https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_United_States",
+  "states": {
+    "al": {
+      "name": "Alabama",
+      "population": 5024279
+    },
+    "ak": {
+      "name": "Alaska",
+      "population": 733391
+    },
+    "az": {
+      "name": "Arizona",
+      "population": 7151502
+    },
+    "ar": {
+      "name": "Arkansas",
+      "population": 3011524
+    },
+    "ca": {
+      "name": "California",
+      "population": 39538223
+    },
+    "co": {
+      "name": "Colorado",
+      "population": 5773714
+    },
+    "ct": {
+      "name": "Connecticut",
+      "population": 3605944
+    },
+    "de": {
+      "name": "Delaware",
+      "population": 989948
+    },
+    "fl": {
+      "name": "Florida",
+      "population": 21538187
+    },
+    "ga": {
+      "name": "Georgia",
+      "population": 10711908
+    },
+    "hi": {
+      "name": "Hawaii",
+      "population": 1455271
+    },
+    "id": {
+      "name": "Idaho",
+      "population": 1839106
+    },
+    "il": {
+      "name": "Illinois",
+      "population": 12812508
+    },
+    "in": {
+      "name": "Indiana",
+      "population": 6785528
+    },
+    "ia": {
+      "name": "Iowa",
+      "population": 3190369
+    },
+    "ks": {
+      "name": "Kansas",
+      "population": 2937880
+    },
+    "ky": {
+      "name": "Kentucky",
+      "population": 4505836
+    },
+    "la": {
+      "name": "Louisiana",
+      "population": 4657757
+    },
+    "me": {
+      "name": "Maine",
+      "population": 1362359
+    },
+    "md": {
+      "name": "Maryland",
+      "population": 6177224
+    },
+    "ma": {
+      "name": "Massachusetts",
+      "population": 7029917
+    },
+    "mi": {
+      "name": "Michigan",
+      "population": 10077331
+    },
+    "mn": {
+      "name": "Minnesota",
+      "population": 5706494
+    },
+    "ms": {
+      "name": "Mississippi",
+      "population": 2961279
+    },
+    "mo": {
+      "name": "Missouri",
+      "population": 6154913
+    },
+    "mt": {
+      "name": "Montana",
+      "population": 1084225
+    },
+    "ne": {
+      "name": "Nebraska",
+      "population": 1961504
+    },
+    "nv": {
+      "name": "Nevada",
+      "population": 3104614
+    },
+    "nh": {
+      "name": "New Hampshire",
+      "population": 1377529
+    },
+    "nj": {
+      "name": "New Jersey",
+      "population": 9288994
+    },
+    "nm": {
+      "name": "New Mexico",
+      "population": 2117522
+    },
+    "ny": {
+      "name": "New York",
+      "population": 20201249
+    },
+    "nc": {
+      "name": "North Carolina",
+      "population": 10439388
+    },
+    "nd": {
+      "name": "North Dakota",
+      "population": 779094
+    },
+    "oh": {
+      "name": "Ohio",
+      "population": 11799448
+    },
+    "ok": {
+      "name": "Oklahoma",
+      "population": 3959353
+    },
+    "or": {
+      "name": "Oregon",
+      "population": 4237256
+    },
+    "pa": {
+      "name": "Pennsylvania",
+      "population": 13002700
+    },
+    "ri": {
+      "name": "Rhode Island",
+      "population": 1097379
+    },
+    "sc": {
+      "name": "South Carolina",
+      "population": 5118425
+    },
+    "sd": {
+      "name": "South Dakota",
+      "population": 886667
+    },
+    "tn": {
+      "name": "Tennessee",
+      "population": 6910840
+    },
+    "tx": {
+      "name": "Texas",
+      "population": 29145505
+    },
+    "ut": {
+      "name": "Utah",
+      "population": 3271616
+    },
+    "vt": {
+      "name": "Vermont",
+      "population": 643077
+    },
+    "va": {
+      "name": "Virginia",
+      "population": 8631393
+    },
+    "wa": {
+      "name": "Washington",
+      "population": 7705281
+    },
+    "wv": {
+      "name": "West Virginia",
+      "population": 1793716
+    },
+    "wi": {
+      "name": "Wisconsin",
+      "population": 5893718
+    },
+    "wy": {
+      "name": "Wyoming",
+      "population": 576851
+    },
+    "dc": {
+      "name": "District of Columbia",
+      "population": 689545
+    }
+  }
+}
