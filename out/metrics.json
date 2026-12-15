@@ -6,18 +6,187 @@
   },
   "as_of": "2026-11-02",
   "selected": "catboost",
-  "catboost_depth": 8,
-  "tuning": {
-    "6": {
-      "mae": 3636.71,
-      "rmse": 7878.76,
-      "r2": 0.683
+  "folds": [
+    {
+      "end": "2026-10-12",
+      "start_eval": "2026-10-13",
+      "end_eval": "2026-10-19",
+      "train": 62396,
+      "eval": 30900
     },
-    "8": {
-      "mae": 3532.9,
-      "rmse": 7650.78,
-      "r2": 0.7011
+    {
+      "end": "2026-10-19",
+      "start_eval": "2026-10-20",
+      "end_eval": "2026-10-26",
+      "train": 93296,
+      "eval": 33458
     }
+  ],
+  "best": {
+    "median": {},
+    "linear": {
+      "alpha": 1,
+      "solver": "lsqr"
+    },
+    "forest": {
+      "n_estimators": 60,
+      "max_depth": 16,
+      "min_samples_leaf": 4
+    },
+    "boosting": {
+      "max_iter": 180,
+      "max_leaf_nodes": 63,
+      "learning_rate": 0.1
+    },
+    "catboost": {
+      "depth": 8,
+      "iterations": 350,
+      "learning_rate": 0.1
+    }
+  },
+  "tuning": {
+    "linear": [
+      {
+        "params": {
+          "alpha": 1,
+          "solver": "lsqr"
+        },
+        "mae": [
+          5303.39,
+          5171.25
+        ],
+        "mean": 5237.32,
+        "last": {
+          "mae": 5171.25,
+          "rmse": 9328.56,
+          "r2": 0.5556
+        }
+      },
+      {
+        "params": {
+          "alpha": 25,
+          "solver": "lsqr"
+        },
+        "mae": [
+          5358.95,
+          5231.83
+        ],
+        "mean": 5295.389999999999,
+        "last": {
+          "mae": 5231.83,
+          "rmse": 9393.95,
+          "r2": 0.5494
+        }
+      }
+    ],
+    "forest": [
+      {
+        "params": {
+          "n_estimators": 60,
+          "max_depth": 13,
+          "min_samples_leaf": 6
+        },
+        "mae": [
+          4189.91,
+          4008.73
+        ],
+        "mean": 4099.32,
+        "last": {
+          "mae": 4008.73,
+          "rmse": 7544.38,
+          "r2": 0.7094
+        }
+      },
+      {
+        "params": {
+          "n_estimators": 60,
+          "max_depth": 16,
+          "min_samples_leaf": 4
+        },
+        "mae": [
+          4104.72,
+          3891.44
+        ],
+        "mean": 3998.08,
+        "last": {
+          "mae": 3891.44,
+          "rmse": 7392.93,
+          "r2": 0.7209
+        }
+      }
+    ],
+    "boosting": [
+      {
+        "params": {
+          "max_iter": 180,
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.1
+        },
+        "mae": [
+          4074.6,
+          3744.33
+        ],
+        "mean": 3909.465,
+        "last": {
+          "mae": 3744.33,
+          "rmse": 7163.31,
+          "r2": 0.738
+        }
+      },
+      {
+        "params": {
+          "max_iter": 180,
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.1
+        },
+        "mae": [
+          4043.9,
+          3656.25
+        ],
+        "mean": 3850.075,
+        "last": {
+          "mae": 3656.25,
+          "rmse": 7008.21,
+          "r2": 0.7492
+        }
+      }
+    ],
+    "catboost": [
+      {
+        "params": {
+          "depth": 6,
+          "iterations": 350,
+          "learning_rate": 0.1
+        },
+        "mae": [
+          3794.28,
+          3638.44
+        ],
+        "mean": 3716.36,
+        "last": {
+          "mae": 3638.44,
+          "rmse": 7858.6,
+          "r2": 0.6846
+        }
+      },
+      {
+        "params": {
+          "depth": 8,
+          "iterations": 350,
+          "learning_rate": 0.1
+        },
+        "mae": [
+          3711.68,
+          3542.6
+        ],
+        "mean": 3627.14,
+        "last": {
+          "mae": 3542.6,
+          "rmse": 7628.48,
+          "r2": 0.7028
+        }
+      }
+    ]
   },
   "validation": {
     "median": {
@@ -26,24 +195,24 @@
       "r2": 0.485
     },
     "linear": {
-      "mae": 5378.87,
-      "rmse": 9512.16,
-      "r2": 0.538
+      "mae": 5171.25,
+      "rmse": 9328.56,
+      "r2": 0.5556
     },
     "forest": {
-      "mae": 3906.98,
-      "rmse": 7454.12,
-      "r2": 0.7163
+      "mae": 3891.44,
+      "rmse": 7392.93,
+      "r2": 0.7209
     },
     "boosting": {
-      "mae": 3767.76,
-      "rmse": 7236.1,
-      "r2": 0.7326
+      "mae": 3656.25,
+      "rmse": 7008.21,
+      "r2": 0.7492
     },
     "catboost": {
-      "mae": 3532.9,
-      "rmse": 7650.78,
-      "r2": 0.7011
+      "mae": 3542.6,
+      "rmse": 7628.48,
+      "r2": 0.7028
     }
   },
   "test": {
@@ -53,317 +222,313 @@
       "r2": 0.4784
     },
     "linear": {
-      "mae": 5370.77,
-      "rmse": 9670.97,
-      "r2": 0.5191
+      "mae": 5178.45,
+      "rmse": 9472.83,
+      "r2": 0.5386
     },
     "forest": {
-      "mae": 3924.66,
-      "rmse": 7659.64,
-      "r2": 0.6984
+      "mae": 3915.69,
+      "rmse": 7671.57,
+      "r2": 0.6974
     },
     "boosting": {
-      "mae": 3773.47,
-      "rmse": 7376.42,
-      "r2": 0.7203
+      "mae": 3709.02,
+      "rmse": 7210.13,
+      "r2": 0.7327
     },
     "catboost": {
-      "mae": 3594.46,
-      "rmse": 7879.56,
-      "r2": 0.6808
+      "mae": 3600.19,
+      "rmse": 7876.11,
+      "r2": 0.6811
     }
   },
+  "without_derived": {
+    "mae": 3591.13,
+    "rmse": 7852.64,
+    "r2": 0.683
+  },
   "minimal": {
-    "mae": 6649.55,
-    "rmse": 10334.53,
-    "r2": 0.4509
+    "mae": 6007.34,
+    "rmse": 10206.6,
+    "r2": 0.4644
   },
   "covered": {
     "count": 25384,
-    "mae": 2957.72,
-    "rmse": 6169.48,
-    "r2": 0.7416
+    "mae": 2964.99,
+    "rmse": 6192.99,
+    "r2": 0.7396
   },
   "importance": {
-    "year": 3054.49,
-    "odometer": 2226.74,
-    "manufacturer": 911.74,
-    "model": 588.64,
-    "state": 138.51,
-    "condition": 275.56,
-    "fuel": 301.05,
-    "transmission": 15.36,
-    "type": 477.13,
-    "drive": 232.87,
-    "cylinders": 783.66,
-    "title_status": 175.48
+    "year": 3110.42,
+    "odometer": 2383.37,
+    "manufacturer": 1074.57,
+    "model": 706.8,
+    "state": 108.47,
+    "condition": 331.18,
+    "fuel": 333.01,
+    "transmission": 23.27,
+    "type": 479.04,
+    "drive": 216.15,
+    "cylinders": 928.36,
+    "title_status": 192.02
   },
   "by_make": {
     "acura": {
       "count": 355,
-      "mae": 2023.99,
-      "rmse": 3709.1,
-      "r2": 0.7628
+      "mae": 1974.99,
+      "rmse": 3604.34,
+      "r2": 0.776
     },
     "alfa-romeo": {
       "count": 23,
-      "mae": 5424.98,
-      "rmse": 15769.01,
-      "r2": 0.1454
+      "mae": 5542.39,
+      "rmse": 15621.67,
+      "r2": 0.1613
     },
     "aston-martin": {
       "count": 12,
-      "mae": 17550.76,
-      "rmse": 21450.08,
-      "r2": 0.0169
+      "mae": 20806.01,
+      "rmse": 24376.0,
+      "r2": -0.2696
     },
     "audi": {
       "count": 553,
-      "mae": 2806.53,
-      "rmse": 8612.79,
-      "r2": 0.5868
+      "mae": 2857.82,
+      "rmse": 8258.97,
+      "r2": 0.6201
     },
     "bmw": {
       "count": 1055,
-      "mae": 3417.46,
-      "rmse": 6937.24,
-      "r2": 0.7665
+      "mae": 3410.7,
+      "rmse": 6937.95,
+      "r2": 0.7664
     },
     "buick": {
       "count": 381,
-      "mae": 2114.19,
-      "rmse": 3892.47,
-      "r2": 0.7295
+      "mae": 2211.68,
+      "rmse": 4180.5,
+      "r2": 0.688
     },
     "cadillac": {
       "count": 444,
-      "mae": 5379.75,
-      "rmse": 13667.58,
-      "r2": 0.4585
+      "mae": 5318.42,
+      "rmse": 13582.59,
+      "r2": 0.4652
     },
     "chevrolet": {
       "count": 4071,
-      "mae": 4401.52,
-      "rmse": 9341.24,
-      "r2": 0.6648
+      "mae": 4473.74,
+      "rmse": 9503.36,
+      "r2": 0.6531
     },
     "chrysler": {
       "count": 577,
-      "mae": 5790.8,
-      "rmse": 14268.63,
-      "r2": 0.2647
+      "mae": 5694.84,
+      "rmse": 14143.49,
+      "r2": 0.2775
     },
     "datsun": {
       "count": 9,
-      "mae": 9097.94,
-      "rmse": 13412.21,
-      "r2": -0.7944
+      "mae": 9257.05,
+      "rmse": 13674.89,
+      "r2": -0.8654
     },
     "dodge": {
       "count": 962,
-      "mae": 5158.73,
-      "rmse": 9126.45,
-      "r2": 0.5821
+      "mae": 5089.62,
+      "rmse": 8916.85,
+      "r2": 0.6011
     },
     "ferrari": {
       "count": 7,
-      "mae": 50646.29,
-      "rmse": 66897.54,
-      "r2": -1.7496
+      "mae": 52275.19,
+      "rmse": 65365.74,
+      "r2": -1.6251
     },
     "fiat": {
       "count": 59,
-      "mae": 4129.13,
-      "rmse": 7508.05,
-      "r2": 0.2056
+      "mae": 4115.62,
+      "rmse": 7479.07,
+      "r2": 0.2117
     },
     "ford": {
       "count": 5629,
-      "mae": 4295.3,
-      "rmse": 8539.97,
-      "r2": 0.6783
+      "mae": 4277.49,
+      "rmse": 8446.14,
+      "r2": 0.6853
     },
     "gmc": {
       "count": 1182,
-      "mae": 4012.97,
-      "rmse": 6582.2,
-      "r2": 0.8369
+      "mae": 4010.03,
+      "rmse": 6546.43,
+      "r2": 0.8386
     },
     "harley-davidson": {
       "count": 12,
-      "mae": 7525.61,
-      "rmse": 9908.4,
-      "r2": 0.2792
+      "mae": 7838.83,
+      "rmse": 10195.51,
+      "r2": 0.2368
     },
     "honda": {
       "count": 2367,
-      "mae": 2288.97,
-      "rmse": 4891.98,
-      "r2": 0.7368
+      "mae": 2321.81,
+      "rmse": 5053.31,
+      "r2": 0.7192
     },
     "hyundai": {
       "count": 895,
-      "mae": 1615.92,
-      "rmse": 2549.14,
-      "r2": 0.8751
+      "mae": 1625.44,
+      "rmse": 2601.77,
+      "r2": 0.8699
     },
     "infiniti": {
       "count": 296,
-      "mae": 2120.16,
-      "rmse": 3364.23,
-      "r2": 0.7754
+      "mae": 2173.3,
+      "rmse": 3433.14,
+      "r2": 0.7661
     },
     "jaguar": {
       "count": 110,
-      "mae": 5723.36,
-      "rmse": 16320.37,
-      "r2": 0.3162
+      "mae": 5653.96,
+      "rmse": 15913.93,
+      "r2": 0.3498
     },
     "jeep": {
       "count": 1650,
-      "mae": 2870.85,
-      "rmse": 5850.41,
-      "r2": 0.6365
+      "mae": 2869.02,
+      "rmse": 5843.4,
+      "r2": 0.6373
     },
     "kia": {
       "count": 792,
-      "mae": 2305.86,
-      "rmse": 4459.1,
-      "r2": 0.6984
+      "mae": 2263.06,
+      "rmse": 4373.67,
+      "r2": 0.7099
     },
     "land rover": {
       "count": 1,
-      "mae": 2612.35,
-      "rmse": 2612.35,
+      "mae": 2226.68,
+      "rmse": 2226.68,
       "r2": null
     },
     "lexus": {
       "count": 645,
-      "mae": 2953.02,
-      "rmse": 5627.13,
-      "r2": 0.8191
+      "mae": 2896.31,
+      "rmse": 5529.35,
+      "r2": 0.8253
     },
     "lincoln": {
       "count": 233,
-      "mae": 3068.49,
-      "rmse": 5493.61,
-      "r2": 0.7347
+      "mae": 2993.15,
+      "rmse": 5428.68,
+      "r2": 0.7409
     },
     "mazda": {
       "count": 490,
-      "mae": 1967.84,
-      "rmse": 2791.95,
-      "r2": 0.8692
+      "mae": 2025.95,
+      "rmse": 2876.72,
+      "r2": 0.8611
     },
     "mercedes-benz": {
       "count": 1079,
-      "mae": 5708.93,
-      "rmse": 13200.73,
-      "r2": 0.5338
+      "mae": 5680.64,
+      "rmse": 13182.21,
+      "r2": 0.5351
     },
     "mercury": {
       "count": 84,
-      "mae": 6234.17,
-      "rmse": 15585.73,
-      "r2": 0.2408
+      "mae": 6134.37,
+      "rmse": 15592.33,
+      "r2": 0.2401
     },
     "mini": {
       "count": 188,
-      "mae": 1671.77,
-      "rmse": 2379.93,
-      "r2": 0.7664
+      "mae": 1611.68,
+      "rmse": 2320.73,
+      "r2": 0.7778
     },
     "mitsubishi": {
       "count": 148,
-      "mae": 2524.35,
-      "rmse": 4325.09,
-      "r2": 0.5645
+      "mae": 2795.54,
+      "rmse": 4527.93,
+      "r2": 0.5226
     },
     "nissan": {
       "count": 1953,
-      "mae": 2036.97,
-      "rmse": 4504.91,
-      "r2": 0.615
+      "mae": 2048.95,
+      "rmse": 4537.76,
+      "r2": 0.6094
     },
     "pontiac": {
       "count": 137,
-      "mae": 8392.94,
-      "rmse": 19219.12,
-      "r2": 0.133
+      "mae": 8386.78,
+      "rmse": 19184.48,
+      "r2": 0.1361
     },
     "porsche": {
       "count": 190,
-      "mae": 13658.25,
-      "rmse": 24699.29,
-      "r2": 0.4667
+      "mae": 13665.58,
+      "rmse": 24910.07,
+      "r2": 0.4575
     },
     "ram": {
       "count": 1309,
-      "mae": 4711.96,
-      "rmse": 7791.06,
-      "r2": 0.7418
+      "mae": 4724.42,
+      "rmse": 7771.64,
+      "r2": 0.7431
     },
     "rover": {
       "count": 209,
-      "mae": 5213.11,
-      "rmse": 10438.28,
-      "r2": 0.5855
+      "mae": 5241.4,
+      "rmse": 10835.81,
+      "r2": 0.5533
     },
     "saturn": {
       "count": 42,
-      "mae": 1083.05,
-      "rmse": 1430.26,
-      "r2": 0.7931
+      "mae": 1158.18,
+      "rmse": 1586.9,
+      "r2": 0.7453
     },
     "subaru": {
       "count": 1383,
-      "mae": 1920.94,
-      "rmse": 2719.39,
-      "r2": 0.8791
+      "mae": 1945.45,
+      "rmse": 2773.64,
+      "r2": 0.8743
     },
     "tesla": {
       "count": 176,
-      "mae": 6760.8,
-      "rmse": 13630.3,
-      "r2": 0.5512
+      "mae": 6958.7,
+      "rmse": 13374.05,
+      "r2": 0.5679
     },
     "toyota": {
       "count": 3693,
-      "mae": 3098.02,
-      "rmse": 5309.78,
-      "r2": 0.8001
+      "mae": 3079.73,
+      "rmse": 5293.52,
+      "r2": 0.8014
     },
     "volkswagen": {
       "count": 734,
-      "mae": 2413.69,
-      "rmse": 4541.56,
-      "r2": 0.6347
+      "mae": 2398.32,
+      "rmse": 4664.61,
+      "r2": 0.6146
     },
     "volvo": {
       "count": 324,
-      "mae": 2511.53,
-      "rmse": 5355.83,
-      "r2": 0.77
+      "mae": 2503.4,
+      "rmse": 5406.66,
+      "r2": 0.7656
     }
   },
   "largest_errors": [
-    {
-      "manufacturer": "audi",
-      "model": "r8 spyder v10 performance",
-      "year": 2020,
-      "odometer": 19300,
-      "price": 196997,
-      "prediction": 46890.0,
-      "error": 150107.0
-    },
     {
       "manufacturer": "pontiac",
       "model": "firebird trans am",
       "year": 1976,
       "odometer": 300,
       "price": 159900,
-      "prediction": 14063.0,
-      "error": 145837.0
+      "prediction": 15424.0,
+      "error": 144476.0
     },
     {
       "manufacturer": "chevrolet",
@@ -371,8 +536,17 @@
       "year": 1955,
       "odometer": 501,
       "price": 159980,
-      "prediction": 20952.0,
-      "error": 139028.0
+      "prediction": 22132.0,
+      "error": 137848.0
+    },
+    {
+      "manufacturer": "audi",
+      "model": "r8 spyder v10 performance",
+      "year": 2020,
+      "odometer": 19300,
+      "price": 196997,
+      "prediction": 59445.0,
+      "error": 137552.0
     },
     {
       "manufacturer": "jaguar",
@@ -380,8 +554,8 @@
       "year": 1967,
       "odometer": 35541,
       "price": 165000,
-      "prediction": 29580.0,
-      "error": 135420.0
+      "prediction": 31295.0,
+      "error": 133705.0
     },
     {
       "manufacturer": "jeep",
@@ -389,17 +563,8 @@
       "year": 2018,
       "odometer": 142759,
       "price": 150000,
-      "prediction": 15454.0,
-      "error": 134546.0
-    },
-    {
-      "manufacturer": "ferrari",
-      "model": "f430",
-      "year": 2005,
-      "odometer": 50512,
-      "price": 165570,
-      "prediction": 33121.0,
-      "error": 132449.0
+      "prediction": 16639.0,
+      "error": 133361.0
     },
     {
       "manufacturer": "cadillac",
@@ -407,17 +572,8 @@
       "year": 2026,
       "odometer": 1000,
       "price": 177777,
-      "prediction": 47437.0,
-      "error": 130340.0
-    },
-    {
-      "manufacturer": "chrysler",
-      "model": "300c",
-      "year": 1957,
-      "odometer": 76457,
-      "price": 140679,
-      "prediction": 11138.0,
-      "error": 129541.0
+      "prediction": 47932.0,
+      "error": 129845.0
     },
     {
       "manufacturer": "chevrolet",
@@ -425,8 +581,8 @@
       "year": 1959,
       "odometer": 48028,
       "price": 173679,
-      "prediction": 44809.0,
-      "error": 128870.0
+      "prediction": 44504.0,
+      "error": 129175.0
     },
     {
       "manufacturer": "chrysler",
@@ -434,10 +590,28 @@
       "year": 1957,
       "odometer": 76457,
       "price": 140679,
-      "prediction": 12149.0,
-      "error": 128530.0
+      "prediction": 11662.0,
+      "error": 129017.0
+    },
+    {
+      "manufacturer": "chrysler",
+      "model": "300c",
+      "year": 1957,
+      "odometer": 76457,
+      "price": 140679,
+      "prediction": 12668.0,
+      "error": 128011.0
+    },
+    {
+      "manufacturer": "chrysler",
+      "model": "300c",
+      "year": 1957,
+      "odometer": 76457,
+      "price": 140679,
+      "prediction": 12971.0,
+      "error": 127708.0
     }
   ],
   "data_sha256": "f46378437eb70e7ce143a1f8e635f561cd908f33b89b3a5c205ceded7b899103",
-  "model_sha256": "fb6dd8910d120941a77165938038035afc604e1021b4ba86854e9dc47c567cb9"
+  "model_sha256": "43b255eef8f13e46fa6dfd961ff8bd9fd7ca85e47c28d9d0a2edf99b4d50f93c"
 }

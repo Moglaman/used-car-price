@@ -7,7 +7,7 @@ from prepare import DATA, FEATURES, split
 
 def sample():
     parts = split(pd.read_csv(DATA, parse_dates=["date"], keep_default_na=False))
-    return pd.concat([p.head(80) for p in parts])
+    return pd.concat([p.sample(80, random_state=10).sort_values(["date","id"]) for p in parts])
 
 
 def test_median_and_errors():
@@ -29,6 +29,15 @@ def test_holdout_is_not_used_for_selection():
     assert metrics["validation"] == changed["validation"]
     assert metrics["selected"] == changed["selected"]
     assert metrics["test"] != changed["test"]
+    assert metrics["tuning"] == changed["tuning"]
+    assert set(metrics["tuning"]) == {"linear","forest","boosting","catboost"}
+    for selection in metrics["tuning"].values():
+        assert len(selection) >= 2
+        for result in selection:
+            assert len(result["mae"]) >= 2
+    for fold in metrics["folds"]:
+        assert fold["end"] < fold["start_eval"] <= fold["end_eval"] < "2026-10-27"
+    assert metrics["without_derived"]["mae"] > 0
     assert sum(r["count"] for r in metrics["by_make"].values()) == 80
     assert sum(metrics["sizes"].values()) == len(data)
     assert metrics["selected"] == min(metrics["validation"], key=lambda k: metrics["validation"][k]["mae"])

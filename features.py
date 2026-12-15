@@ -14,7 +14,7 @@ def populate(conn):
 
 
 def training_rows(conn):
-    query = """SELECT f.*, c.price FROM features.vehicle f
+    query = """SELECT f.*, c.price, c.region FROM features.vehicle f
                JOIN cleaned.vehicle c USING(id) ORDER BY f.date, f.id"""
     rows = pd.DataFrame(conn.execute(query).fetchall())
     rows["date"] = pd.to_datetime(rows.date)

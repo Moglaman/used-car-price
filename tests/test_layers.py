@@ -25,6 +25,13 @@ def test_layers(database):
         assert database.execute("SELECT count(*) n FROM features.vehicle").fetchone()["n"] == 93296
 
 
+def test_training_rows_match_export(database):
+    from features import training_rows
+    frame = training_rows(database)
+    assert set(prepare.COLUMNS).issubset(frame)
+    assert len(frame) == 161213
+
+
 def test_eda():
     from importlib.util import find_spec
     assert find_spec("eda")
