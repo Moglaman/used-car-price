@@ -42,8 +42,18 @@ def cache():
 
 
 def lookup(vehicle_id):
-    raw = cache().hget(KEY, str(vehicle_id))
-    return json.loads(raw) if raw else None
+    client = cache()
+    raw = client.hget(KEY, str(vehicle_id))
+    if raw is None:
+        check_snapshot(client)
+        return None
+    return json.loads(raw)
+
+
+def check_snapshot(client=None):
+    if not (client or cache()).exists(KEY):
+        from redis.exceptions import RedisError
+        raise RedisError("Снимок Redis не загружен")
 
 
 def materialize(conn):

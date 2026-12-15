@@ -3,7 +3,7 @@ from math import ceil
 from threading import Lock
 from time import perf_counter
 from redis.exceptions import RedisError
-from store import lookup
+from store import check_snapshot, lookup
 
 import hashlib
 import json
@@ -87,6 +87,10 @@ def catalog(manufacturer: str = ""):
 
 @app.get("/health")
 def health():
+    try:
+        check_snapshot()
+    except RedisError as err:
+        raise HTTPException(503, "Проверьте Redis и запустите store.py") from err
     with connect() as conn:
         return conn.execute("SELECT count(*) AS rows FROM cars").fetchone()
 

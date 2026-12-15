@@ -42,6 +42,8 @@ sh compose.sh down
 - Redis: GET /features/7976959764 возвращает признаки объявления по ID. Географию загружаем из [HTML-таблицы штатов](https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_United_States), для повтора есть data/states.json. Обновить справочник локально: `python store.py --refresh`, затем пересобрать. Население за 2020 год служит для анализа и не поступает в модель.
 - Kafka: команда stream.py воспроизводит строки из PostgreSQL. Отправитель группирует сообщения по штату. Получатель из группы cars-writers-v1 отмечает сообщение прочитанным только после успешной записи в базу. Проверка: `sh compose.sh exec -T db psql -U cars -c 'SELECT count(*) FROM streaming.events'`. Повтор той же партии не увеличивает число строк. Запускать по одной партии, не параллельно. Это демонстрация, без постоянного внешнего источника.
 
+Если Redis перезапустился отдельно, то он потерял копию признаков. Сервис вернёт 503 на /health и /features. Восстанови её командой `sh compose.sh exec -T api python store.py`. Код 404 означает, что снимок есть, но такого номера в нём нет.
+
 ## Как заново очистить данные и обучить модель
 
 [Austin Reese, Craigslist v11, CC0](https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data/versions/11). Для повторной очистки используйте отдельную копию проекта и Python 3.13 с `python -m pip install -r requirements.txt`. Скачайте ZIP версии 11 (SHA-256: `729dc4d4d87013d6ec0645b79041b04b98f42f06794a94acfbb3dabffb613151`).
@@ -50,10 +52,13 @@ sh compose.sh down
 python prepare.py /path/to/vehicles.zip
 python eda.py
 sh compose.sh up --build -d --wait
+sh compose.sh exec -T api python raw_import.py < /path/to/vehicles.zip
 sh compose.sh exec -T api python train.py
 sh compose.sh cp api:/app/out/. ./out/
 sh compose.sh up --build -d --wait
 ```
+
+Вместо /path/to/vehicles.zip в обеих командах укажи один и тот же оригинальный ZIP вне папки проекта. Для полного импорта raw_import.py проверяет SHA-256 и сохраняет все 295 451 строку и 19 исходных полей в raw.vehicle_full. Проверка: `sh compose.sh exec -T db psql -U cars -c 'SELECT count(*) FROM raw.vehicle_full'`. Там есть VIN и исходный текст названия модели. Не публикуй дамп базы. Этот слой нужен для сверки и повторного разбора исходных данных. При быстром запуске его нет. Таблицу для обучения готовит prepare.py из того же архива.
 
 Обучение внутри контейнера использует SQL-признаки после сверки с CSV. Без DATABASE_URL команда `python train.py` работает с CSV. Подбор параметров четырёх моделей идёт на двух окнах, выбор алгоритма по MAE 20–26 октября, тест 27 октября – 2 ноября, затем обучение победителя на всех строках. Метрики и параметры в out/metrics.json. Не загружайте чужие joblib. Если порт занят, измените CAR_PORT. При сбое проверьте `sh compose.sh logs --tail 60` и перезапустите `sh compose.sh up --build -d --wait`. Для защиты переобучение не требуется.
 
