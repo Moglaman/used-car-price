@@ -10,3 +10,5 @@ __pycache__/
 data/raw/
 catboost_info/
 .ipynb_checkpoints/
+/docs/*.pdf
+/docs/*.pptx
