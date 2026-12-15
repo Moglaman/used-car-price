@@ -1,7 +1,13 @@
 *
 !requirements.txt
 !*.py
+!data/
+data/*
 !data/cars.csv
+!data/*.json
+!data/source.csv.gz
+!sql/
+!sql/*.sql
 !tests/
 tests/*
 !tests/*.py

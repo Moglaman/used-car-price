@@ -1,0 +1,12 @@
+.superpowers/
+.env
+.DS_Store
+__pycache__/
+.pytest_cache/
+.coverage*
+*.pyc
+*.zip
+.venv/
+data/raw/
+catboost_info/
+.ipynb_checkpoints/

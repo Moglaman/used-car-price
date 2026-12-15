@@ -41,5 +41,7 @@ def similar(conn, manufacturer, model, year, odometer):
 
 
 if __name__ == "__main__":
+    from features import populate
     with connect() as connection:
         load(connection, pd.read_csv(DATA, keep_default_na=False))
+        populate(connection)

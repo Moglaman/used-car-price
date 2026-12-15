@@ -1,0 +1,264 @@
+{
+  "types": {
+    "id": "int64",
+    "region": "str",
+    "year": "int64",
+    "odometer": "int64",
+    "manufacturer": "str",
+    "model": "str",
+    "state": "str",
+    "condition": "str",
+    "fuel": "str",
+    "transmission": "str",
+    "type": "str",
+    "drive": "str",
+    "cylinders": "str",
+    "title_status": "str",
+    "price": "int64",
+    "date": "str"
+  },
+  "statistics": {
+    "year": {
+      "count": 161213.0,
+      "mean": 2012.49,
+      "std": 10.56,
+      "min": 1900.0,
+      "5%": 1996.0,
+      "25%": 2009.0,
+      "50%": 2015.0,
+      "75%": 2019.0,
+      "95%": 2024.0,
+      "max": 2026.0
+    },
+    "odometer": {
+      "count": 161213.0,
+      "mean": 116846.81,
+      "std": 61096.39,
+      "min": 100.0,
+      "5%": 21033.2,
+      "25%": 75169.0,
+      "50%": 113432.0,
+      "75%": 153163.0,
+      "95%": 221000.0,
+      "max": 500000.0
+    },
+    "age": {
+      "count": 161213.0,
+      "mean": 13.51,
+      "std": 10.56,
+      "min": 0.0,
+      "5%": 2.0,
+      "25%": 7.0,
+      "50%": 11.0,
+      "75%": 17.0,
+      "95%": 30.0,
+      "max": 126.0
+    },
+    "annual_miles": {
+      "count": 161213.0,
+      "mean": 11426.86,
+      "std": 7432.32,
+      "min": 0.97,
+      "5%": 2192.84,
+      "25%": 7088.89,
+      "50%": 10300.0,
+      "75%": 14200.0,
+      "95%": 23750.0,
+      "max": 300000.0
+    },
+    "price": {
+      "count": 161213.0,
+      "mean": 15306.81,
+      "std": 14186.91,
+      "min": 500.0,
+      "5%": 2500.0,
+      "25%": 6000.0,
+      "50%": 11278.0,
+      "75%": 19855.0,
+      "95%": 40388.4,
+      "max": 200000.0
+    }
+  },
+  "correlations": {
+    "year": {
+      "year": 1.0,
+      "odometer": -0.4485,
+      "age": -1.0,
+      "annual_miles": 0.5549,
+      "price": 0.567
+    },
+    "odometer": {
+      "year": -0.4485,
+      "odometer": 1.0,
+      "age": 0.4485,
+      "annual_miles": 0.3731,
+      "price": -0.5892
+    },
+    "age": {
+      "year": -1.0,
+      "odometer": 0.4485,
+      "age": 1.0,
+      "annual_miles": -0.5549,
+      "price": -0.567
+    },
+    "annual_miles": {
+      "year": 0.5549,
+      "odometer": 0.3731,
+      "age": -0.5549,
+      "annual_miles": 1.0,
+      "price": 0.0737
+    },
+    "price": {
+      "year": 0.567,
+      "odometer": -0.5892,
+      "age": -0.567,
+      "annual_miles": 0.0737,
+      "price": 1.0
+    }
+  },
+  "outside_iqr": {
+    "year": 6573,
+    "odometer": 2427,
+    "age": 6573,
+    "annual_miles": 7001,
+    "price": 8015
+  },
+  "prices": {
+    "(0, 5000]": 31477,
+    "(5000, 10000]": 43026,
+    "(10000, 20000]": 49153,
+    "(20000, 40000]": 29415,
+    "(40000, 80000]": 7285,
+    "(80000, 200000]": 857
+  },
+  "categories": {
+    "manufacturer": {
+      "unique": 42,
+      "top": {
+        "ford": 26455,
+        "chevrolet": 19353,
+        "toyota": 15577,
+        "honda": 9976,
+        "nissan": 8881,
+        "jeep": 8259,
+        "ram": 6491,
+        "subaru": 6330
+      },
+      "unknown": 0
+    },
+    "model": {
+      "unique": 21024,
+      "top": {
+        "f-150": 2475,
+        "silverado 1500": 1547,
+        "1500": 1542,
+        "camry": 1340,
+        "outback": 1167,
+        "forester": 1146,
+        "accord": 1082,
+        "wrangler": 1058
+      },
+      "unknown": 0
+    },
+    "state": {
+      "unique": 51,
+      "top": {
+        "ca": 30177,
+        "wa": 12801,
+        "or": 11994,
+        "tx": 9554,
+        "fl": 9113,
+        "az": 7679,
+        "co": 7019,
+        "ny": 6758
+      },
+      "unknown": 0
+    },
+    "condition": {
+      "unique": 7,
+      "top": {
+        "unknown": 61439,
+        "excellent": 46619,
+        "good": 34228,
+        "like new": 12865,
+        "fair": 4736,
+        "new": 729,
+        "salvage": 597
+      },
+      "unknown": 61439
+    },
+    "fuel": {
+      "unique": 6,
+      "top": {
+        "gas": 143463,
+        "diesel": 8913,
+        "hybrid": 3873,
+        "other": 2361,
+        "electric": 2168,
+        "unknown": 435
+      },
+      "unknown": 435
+    },
+    "transmission": {
+      "unique": 4,
+      "top": {
+        "automatic": 148491,
+        "manual": 9674,
+        "other": 2579,
+        "unknown": 469
+      },
+      "unknown": 469
+    },
+    "type": {
+      "unique": 14,
+      "top": {
+        "suv": 51981,
+        "sedan": 33872,
+        "pickup": 22683,
+        "truck": 8908,
+        "unknown": 8196,
+        "coupe": 6431,
+        "hatchback": 6209,
+        "van": 5802
+      },
+      "unknown": 8196
+    },
+    "drive": {
+      "unique": 4,
+      "top": {
+        "4wd": 60763,
+        "fwd": 40916,
+        "unknown": 36861,
+        "rwd": 22673
+      },
+      "unknown": 36861
+    },
+    "cylinders": {
+      "unique": 9,
+      "top": {
+        "4 cylinders": 47173,
+        "6 cylinders": 42207,
+        "unknown": 38389,
+        "8 cylinders": 28857,
+        "other": 2130,
+        "5 cylinders": 867,
+        "3 cylinders": 859,
+        "10 cylinders": 639
+      },
+      "unknown": 38389
+    },
+    "title_status": {
+      "unique": 7,
+      "top": {
+        "clean": 148227,
+        "rebuilt": 6700,
+        "salvage": 2846,
+        "unknown": 2532,
+        "lien": 602,
+        "missing": 256,
+        "parts only": 50
+      },
+      "unknown": 2532
+    }
+  }
+}

@@ -14,6 +14,12 @@ RAW = COLUMNS[:-1] + ["VIN", "posting_date", "odometer_broken", "odometer_rolled
 STATES = "al ak az ar ca co ct de dc fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy".split()
 
 
+def derive(rows):
+    year = pd.to_datetime(rows["date"]).dt.year if "date" in rows else 2026
+    age = (year - rows.year).clip(lower=0)
+    return rows.assign(age=age, annual_miles=rows.odometer / age.clip(lower=1))
+
+
 def clean(rows, audit=None):
     df = rows.copy()
     for col in CATEGORIES:
@@ -58,6 +64,10 @@ def prepare(source, target):
     raw = pd.read_csv(source, usecols=RAW, dtype=str)
     audit = {"raw": len(raw), "missing": raw[RAW].isna().sum().to_dict()}
     cars = clean(raw, audit)
+    target.parent.mkdir(exist_ok=True, parents=True)
+    raw.drop(columns=["VIN", "model", "region"]).to_csv(
+        target.with_name("source.csv.gz"), index=False, compression={"method": "gzip", "mtime": 0}
+    )
     if any(part.empty for part in split(cars)):
         raise ValueError("Нужен архив Craigslist v11 с датами сентября–ноября 2026 г.")
     audit.update(clean=len(cars), manufacturers=cars.manufacturer.nunique(),
