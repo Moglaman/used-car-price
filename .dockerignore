@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!*.py
+!data/cars.csv
+!tests/
+tests/*
+!tests/*.py
+!out/model.joblib
+!out/metrics.json

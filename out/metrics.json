@@ -1,0 +1,443 @@
+{
+  "sizes": {
+    "train": 93296,
+    "validation": 33458,
+    "test": 34459
+  },
+  "as_of": "2026-11-02",
+  "selected": "catboost",
+  "catboost_depth": 8,
+  "tuning": {
+    "6": {
+      "mae": 3636.71,
+      "rmse": 7878.76,
+      "r2": 0.683
+    },
+    "8": {
+      "mae": 3532.9,
+      "rmse": 7650.78,
+      "r2": 0.7011
+    }
+  },
+  "validation": {
+    "median": {
+      "mae": 5042.01,
+      "rmse": 10042.77,
+      "r2": 0.485
+    },
+    "linear": {
+      "mae": 5378.87,
+      "rmse": 9512.16,
+      "r2": 0.538
+    },
+    "forest": {
+      "mae": 3906.98,
+      "rmse": 7454.12,
+      "r2": 0.7163
+    },
+    "boosting": {
+      "mae": 3767.76,
+      "rmse": 7236.1,
+      "r2": 0.7326
+    },
+    "catboost": {
+      "mae": 3532.9,
+      "rmse": 7650.78,
+      "r2": 0.7011
+    }
+  },
+  "test": {
+    "median": {
+      "mae": 5057.59,
+      "rmse": 10072.24,
+      "r2": 0.4784
+    },
+    "linear": {
+      "mae": 5370.77,
+      "rmse": 9670.97,
+      "r2": 0.5191
+    },
+    "forest": {
+      "mae": 3924.66,
+      "rmse": 7659.64,
+      "r2": 0.6984
+    },
+    "boosting": {
+      "mae": 3773.47,
+      "rmse": 7376.42,
+      "r2": 0.7203
+    },
+    "catboost": {
+      "mae": 3594.46,
+      "rmse": 7879.56,
+      "r2": 0.6808
+    }
+  },
+  "minimal": {
+    "mae": 6649.55,
+    "rmse": 10334.53,
+    "r2": 0.4509
+  },
+  "covered": {
+    "count": 25384,
+    "mae": 2957.72,
+    "rmse": 6169.48,
+    "r2": 0.7416
+  },
+  "importance": {
+    "year": 3054.49,
+    "odometer": 2226.74,
+    "manufacturer": 911.74,
+    "model": 588.64,
+    "state": 138.51,
+    "condition": 275.56,
+    "fuel": 301.05,
+    "transmission": 15.36,
+    "type": 477.13,
+    "drive": 232.87,
+    "cylinders": 783.66,
+    "title_status": 175.48
+  },
+  "by_make": {
+    "acura": {
+      "count": 355,
+      "mae": 2023.99,
+      "rmse": 3709.1,
+      "r2": 0.7628
+    },
+    "alfa-romeo": {
+      "count": 23,
+      "mae": 5424.98,
+      "rmse": 15769.01,
+      "r2": 0.1454
+    },
+    "aston-martin": {
+      "count": 12,
+      "mae": 17550.76,
+      "rmse": 21450.08,
+      "r2": 0.0169
+    },
+    "audi": {
+      "count": 553,
+      "mae": 2806.53,
+      "rmse": 8612.79,
+      "r2": 0.5868
+    },
+    "bmw": {
+      "count": 1055,
+      "mae": 3417.46,
+      "rmse": 6937.24,
+      "r2": 0.7665
+    },
+    "buick": {
+      "count": 381,
+      "mae": 2114.19,
+      "rmse": 3892.47,
+      "r2": 0.7295
+    },
+    "cadillac": {
+      "count": 444,
+      "mae": 5379.75,
+      "rmse": 13667.58,
+      "r2": 0.4585
+    },
+    "chevrolet": {
+      "count": 4071,
+      "mae": 4401.52,
+      "rmse": 9341.24,
+      "r2": 0.6648
+    },
+    "chrysler": {
+      "count": 577,
+      "mae": 5790.8,
+      "rmse": 14268.63,
+      "r2": 0.2647
+    },
+    "datsun": {
+      "count": 9,
+      "mae": 9097.94,
+      "rmse": 13412.21,
+      "r2": -0.7944
+    },
+    "dodge": {
+      "count": 962,
+      "mae": 5158.73,
+      "rmse": 9126.45,
+      "r2": 0.5821
+    },
+    "ferrari": {
+      "count": 7,
+      "mae": 50646.29,
+      "rmse": 66897.54,
+      "r2": -1.7496
+    },
+    "fiat": {
+      "count": 59,
+      "mae": 4129.13,
+      "rmse": 7508.05,
+      "r2": 0.2056
+    },
+    "ford": {
+      "count": 5629,
+      "mae": 4295.3,
+      "rmse": 8539.97,
+      "r2": 0.6783
+    },
+    "gmc": {
+      "count": 1182,
+      "mae": 4012.97,
+      "rmse": 6582.2,
+      "r2": 0.8369
+    },
+    "harley-davidson": {
+      "count": 12,
+      "mae": 7525.61,
+      "rmse": 9908.4,
+      "r2": 0.2792
+    },
+    "honda": {
+      "count": 2367,
+      "mae": 2288.97,
+      "rmse": 4891.98,
+      "r2": 0.7368
+    },
+    "hyundai": {
+      "count": 895,
+      "mae": 1615.92,
+      "rmse": 2549.14,
+      "r2": 0.8751
+    },
+    "infiniti": {
+      "count": 296,
+      "mae": 2120.16,
+      "rmse": 3364.23,
+      "r2": 0.7754
+    },
+    "jaguar": {
+      "count": 110,
+      "mae": 5723.36,
+      "rmse": 16320.37,
+      "r2": 0.3162
+    },
+    "jeep": {
+      "count": 1650,
+      "mae": 2870.85,
+      "rmse": 5850.41,
+      "r2": 0.6365
+    },
+    "kia": {
+      "count": 792,
+      "mae": 2305.86,
+      "rmse": 4459.1,
+      "r2": 0.6984
+    },
+    "land rover": {
+      "count": 1,
+      "mae": 2612.35,
+      "rmse": 2612.35,
+      "r2": null
+    },
+    "lexus": {
+      "count": 645,
+      "mae": 2953.02,
+      "rmse": 5627.13,
+      "r2": 0.8191
+    },
+    "lincoln": {
+      "count": 233,
+      "mae": 3068.49,
+      "rmse": 5493.61,
+      "r2": 0.7347
+    },
+    "mazda": {
+      "count": 490,
+      "mae": 1967.84,
+      "rmse": 2791.95,
+      "r2": 0.8692
+    },
+    "mercedes-benz": {
+      "count": 1079,
+      "mae": 5708.93,
+      "rmse": 13200.73,
+      "r2": 0.5338
+    },
+    "mercury": {
+      "count": 84,
+      "mae": 6234.17,
+      "rmse": 15585.73,
+      "r2": 0.2408
+    },
+    "mini": {
+      "count": 188,
+      "mae": 1671.77,
+      "rmse": 2379.93,
+      "r2": 0.7664
+    },
+    "mitsubishi": {
+      "count": 148,
+      "mae": 2524.35,
+      "rmse": 4325.09,
+      "r2": 0.5645
+    },
+    "nissan": {
+      "count": 1953,
+      "mae": 2036.97,
+      "rmse": 4504.91,
+      "r2": 0.615
+    },
+    "pontiac": {
+      "count": 137,
+      "mae": 8392.94,
+      "rmse": 19219.12,
+      "r2": 0.133
+    },
+    "porsche": {
+      "count": 190,
+      "mae": 13658.25,
+      "rmse": 24699.29,
+      "r2": 0.4667
+    },
+    "ram": {
+      "count": 1309,
+      "mae": 4711.96,
+      "rmse": 7791.06,
+      "r2": 0.7418
+    },
+    "rover": {
+      "count": 209,
+      "mae": 5213.11,
+      "rmse": 10438.28,
+      "r2": 0.5855
+    },
+    "saturn": {
+      "count": 42,
+      "mae": 1083.05,
+      "rmse": 1430.26,
+      "r2": 0.7931
+    },
+    "subaru": {
+      "count": 1383,
+      "mae": 1920.94,
+      "rmse": 2719.39,
+      "r2": 0.8791
+    },
+    "tesla": {
+      "count": 176,
+      "mae": 6760.8,
+      "rmse": 13630.3,
+      "r2": 0.5512
+    },
+    "toyota": {
+      "count": 3693,
+      "mae": 3098.02,
+      "rmse": 5309.78,
+      "r2": 0.8001
+    },
+    "volkswagen": {
+      "count": 734,
+      "mae": 2413.69,
+      "rmse": 4541.56,
+      "r2": 0.6347
+    },
+    "volvo": {
+      "count": 324,
+      "mae": 2511.53,
+      "rmse": 5355.83,
+      "r2": 0.77
+    }
+  },
+  "largest_errors": [
+    {
+      "manufacturer": "audi",
+      "model": "r8 spyder v10 performance",
+      "year": 2020,
+      "odometer": 19300,
+      "price": 196997,
+      "prediction": 46890.0,
+      "error": 150107.0
+    },
+    {
+      "manufacturer": "pontiac",
+      "model": "firebird trans am",
+      "year": 1976,
+      "odometer": 300,
+      "price": 159900,
+      "prediction": 14063.0,
+      "error": 145837.0
+    },
+    {
+      "manufacturer": "chevrolet",
+      "model": "bel air",
+      "year": 1955,
+      "odometer": 501,
+      "price": 159980,
+      "prediction": 20952.0,
+      "error": 139028.0
+    },
+    {
+      "manufacturer": "jaguar",
+      "model": "xke series i 4.2 roadster",
+      "year": 1967,
+      "odometer": 35541,
+      "price": 165000,
+      "prediction": 29580.0,
+      "error": 135420.0
+    },
+    {
+      "manufacturer": "jeep",
+      "model": "all-new wrangler unlimited sahara",
+      "year": 2018,
+      "odometer": 142759,
+      "price": 150000,
+      "prediction": 15454.0,
+      "error": 134546.0
+    },
+    {
+      "manufacturer": "ferrari",
+      "model": "f430",
+      "year": 2005,
+      "odometer": 50512,
+      "price": 165570,
+      "prediction": 33121.0,
+      "error": 132449.0
+    },
+    {
+      "manufacturer": "cadillac",
+      "model": "escalade-v esv base 4",
+      "year": 2026,
+      "odometer": 1000,
+      "price": 177777,
+      "prediction": 47437.0,
+      "error": 130340.0
+    },
+    {
+      "manufacturer": "chrysler",
+      "model": "300c",
+      "year": 1957,
+      "odometer": 76457,
+      "price": 140679,
+      "prediction": 11138.0,
+      "error": 129541.0
+    },
+    {
+      "manufacturer": "chevrolet",
+      "model": "corvette",
+      "year": 1959,
+      "odometer": 48028,
+      "price": 173679,
+      "prediction": 44809.0,
+      "error": 128870.0
+    },
+    {
+      "manufacturer": "chrysler",
+      "model": "300c",
+      "year": 1957,
+      "odometer": 76457,
+      "price": 140679,
+      "prediction": 12149.0,
+      "error": 128530.0
+    }
+  ],
+  "data_sha256": "f46378437eb70e7ce143a1f8e635f561cd908f33b89b3a5c205ceded7b899103",
+  "model_sha256": "fb6dd8910d120941a77165938038035afc604e1021b4ba86854e9dc47c567cb9"
+}

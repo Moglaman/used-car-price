@@ -1,0 +1,30 @@
+{
+  "raw": 295451,
+  "missing": {
+    "id": 0,
+    "region": 0,
+    "year": 26,
+    "odometer": 4036,
+    "manufacturer": 10792,
+    "model": 3359,
+    "state": 0,
+    "condition": 135490,
+    "fuel": 1131,
+    "transmission": 1556,
+    "type": 15809,
+    "drive": 70375,
+    "cylinders": 80167,
+    "title_status": 6816,
+    "price": 0,
+    "VIN": 121119,
+    "posting_date": 0,
+    "odometer_broken": 0,
+    "odometer_rolled_over": 0
+  },
+  "complete": 277613,
+  "plausible": 259775,
+  "clean": 161213,
+  "manufacturers": 42,
+  "states": 51,
+  "pairs": 21304
+}
